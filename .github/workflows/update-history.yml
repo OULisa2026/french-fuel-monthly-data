@@ -30,11 +30,13 @@ jobs:
           else
             python -B -X utf8 update_history.py --period "$HISTORY_PERIOD"
           fi
+      - name: Refresh station names and brands without a model
+        run: python -B -X utf8 update_brands.py
       - name: Publish only validated public aggregates
         run: |
-          git add data/history.json
+          git add data/history.json data/station-names.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh official fuel monthly aggregates'
+          git commit -m 'Refresh monthly fuel data and station names'
           git push
